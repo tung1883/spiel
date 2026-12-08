@@ -117,8 +117,11 @@ class Minefield:
 
 
 class BoardView(Static):
+    ALLOW_SELECT = False  # fast clicks would otherwise text-select the whole board
+
     def __init__(self, **kw):
         super().__init__(**kw)
+        self.auto_links = False  # no links here; link hover would repaint the board on every mouse move
         self.field = Minefield(ROWS, COLS, MINES)
         self.cursor = (0, 0)
 
@@ -225,8 +228,9 @@ class MinesweeperScreen(AppScreen):
         self.view.field.toggle_flag(*self.view.cursor)
         self._after_action()
 
-    def on_click(self, event: events.Click) -> None:
-        if event.widget is not self.view:
+    def on_mouse_down(self, event: events.MouseDown) -> None:  # act on press: Click waits for release
+        # MouseDown has no event.widget (unlike Click), so hit-test the screen position
+        if self.get_widget_at(event.screen_x, event.screen_y)[0] is not self.view:
             return
         pos = self.view.cell_at(event.x - 1, event.y)  # 1 = board padding
         if not pos:
