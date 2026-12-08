@@ -57,6 +57,7 @@ class SudokuMenu(AppScreen):
 
     def on_mount(self) -> None:
         super().on_mount()
+        self.query_one("#grid", Static).auto_links = False  # else every mouse move repaints it
         self._load()
         self._fill(relayout=True)
 
@@ -178,6 +179,7 @@ class SudokuScreen(AppScreen):
     def on_mount(self) -> None:
         super().on_mount()
         self.set_interval(1.0, self._tick)
+        self.query_one("#board", Static).auto_links = False  # else every mouse move repaints it
         self._draw(relayout=True)
 
     @property
