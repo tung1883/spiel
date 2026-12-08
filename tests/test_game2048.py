@@ -122,9 +122,10 @@ def test_screen_animates_then_settles(tmp_path, monkeypatch):
     import asyncio
     from textual.app import App
     from src import config
-    from src.games.game2048 import FRAMES, Game2048Screen
+    from src.games.game2048 import Game2048Screen
 
     monkeypatch.setattr(config, "_PATH", tmp_path / "c.json")
+    monkeypatch.setattr("src.games.game2048.FRAMES", 3)  # animation is off by default
     monkeypatch.setattr("src.games.game2048.FRAME_DT", 30.0)  # timer never fires; frames stepped by hand
 
     class A(App):
@@ -140,7 +141,7 @@ def test_screen_animates_then_settles(tmp_path, monkeypatch):
             assert scr.animating
             await pilot.press("right")  # interrupts, starts a fresh animation
             assert scr.animating
-            for _ in range(FRAMES - 1):
+            for _ in range(2):
                 scr._step_anim()
                 assert scr.animating
             scr._step_anim()

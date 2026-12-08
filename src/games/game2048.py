@@ -138,7 +138,7 @@ GAP_W, GAP_H = 2, 1
 _FRAME = "on #15151f"
 BOARD_W = GAP_W + SIZE * (TILE_W + GAP_W)
 BOARD_H = GAP_H + SIZE * (TILE_H + GAP_H)
-FRAMES = 3  # animation length in frames
+FRAMES = 0  # slide animation length in frames; 0 = off, the result shows at once
 FRAME_DT = 0.016
 
 
@@ -223,6 +223,7 @@ class Game2048Screen(AppScreen):
 
     def on_mount(self) -> None:
         super().on_mount()
+        self.query_one("#board", Static).auto_links = False  # else every mouse move repaints it
         self._draw()
 
     @property
@@ -270,7 +271,8 @@ class Game2048Screen(AppScreen):
                 if self.board.score > cfg.get("best_2048", 0):
                     self.best = cfg["best_2048"] = self.board.score
                     config.save(cfg)
-            self._start_anim()
+            if FRAMES:
+                self._start_anim()
         self._draw()
 
     def _draw(self) -> None:
