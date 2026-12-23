@@ -73,6 +73,8 @@ class RaceScreen(AppScreen):
 
     async def on_mount(self) -> None:
         super().on_mount()
+        for i in ("info", "players", "text", "input", "stats"):
+            self.query_one(f"#{i}", Static).auto_links = False  # else every mouse move repaints it
         self.client = self._make_client()
         self.set_interval(0.1, self._redraw)
         await self._join()
